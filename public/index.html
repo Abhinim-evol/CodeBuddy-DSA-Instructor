@@ -1,0 +1,753 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeBuddy | Your DSA Mentor</title>
+
+  <style>
+    :root {
+      --bg: #0d0b16;
+      --sidebar: #12101e;
+      --panel: #191628;
+      --border: #302943;
+      --purple: #9b72ff;
+      --purple-light: #c4a9ff;
+      --text: #f5f1ff;
+      --muted: #a29bb7;
+      --green: #79e2b5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    button, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      display: flex;
+      height: 100vh;
+    }
+
+    .sidebar {
+      width: 260px;
+      flex-shrink: 0;
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 5px;
+    }
+
+    .logo {
+      height: 42px;
+      width: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #a77aff, #6240c9);
+      font-size: 24px;
+      box-shadow: 0 5px 24px #8c5cff30;
+    }
+
+    .brand h2 {
+      font-size: 19px;
+      letter-spacing: -0.5px;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 4px;
+    }
+
+    .new-chat {
+      border: 1px solid #6044a0;
+      background: #251b3c;
+      color: var(--text);
+      padding: 13px;
+      border-radius: 12px;
+      text-align: left;
+      transition: .2s;
+    }
+
+    .new-chat:hover {
+      background: #33234f;
+    }
+
+    .side-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin: 4px 5px 0;
+    }
+
+    .feature {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      padding: 12px;
+      color: #c8c1da;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .feature span {
+      font-size: 17px;
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding-top: 17px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .status {
+      color: var(--green);
+      margin-top: 8px;
+    }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      height: 70px;
+      flex-shrink: 0;
+      padding: 0 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar h3 {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .topbar p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .model-tag {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: 20px;
+      padding: 8px 12px;
+      font-size: 11px;
+      color: var(--purple-light);
+    }
+
+    .chat-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 30px 20px;
+      scroll-behavior: smooth;
+    }
+
+    .welcome {
+      max-width: 720px;
+      margin: 8vh auto 30px;
+      text-align: center;
+    }
+
+    .welcome-logo {
+      width: 76px;
+      height: 76px;
+      border-radius: 25px;
+      display: grid;
+      place-items: center;
+      font-size: 39px;
+      margin: 0 auto 25px;
+      background: linear-gradient(135deg, #a77aff, #6240c9);
+      box-shadow: 0 8px 45px #8c5cff30;
+    }
+
+    .welcome h1 {
+      font-size: clamp(27px, 4vw, 38px);
+      letter-spacing: -1px;
+      margin-bottom: 13px;
+    }
+
+    .welcome h1 span {
+      color: var(--purple-light);
+    }
+
+    .welcome > p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 480px;
+      margin: 0 auto 30px;
+    }
+
+    .suggestions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      text-align: left;
+    }
+
+    .suggestion {
+      padding: 16px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: 14px;
+      color: var(--text);
+      transition: .2s;
+    }
+
+    .suggestion:hover {
+      border-color: var(--purple);
+      transform: translateY(-2px);
+    }
+
+    .suggestion strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+
+    .suggestion small {
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 12px;
+    }
+
+    .messages {
+      max-width: 790px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .message {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .message.user {
+      flex-direction: row-reverse;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: #29213e;
+      border: 1px solid var(--border);
+      font-size: 17px;
+    }
+
+    .user .avatar {
+      background: #423064;
+    }
+
+    .bubble {
+      max-width: calc(100% - 46px);
+      padding: 13px 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 4px 15px 15px 15px;
+      font-size: 14px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .user .bubble {
+      background: #302347;
+      border-radius: 15px 4px 15px 15px;
+    }
+
+    .bubble pre {
+      overflow-x: auto;
+      padding: 14px;
+      margin: 12px 0;
+      background: #0b0911;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      line-height: 1.6;
+    }
+
+    .bubble code {
+      font-family: Consolas, monospace;
+      font-size: 12px;
+    }
+
+    .bubble :not(pre) > code {
+      color: #d4baff;
+      background: #302347;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    .bubble p {
+      margin-bottom: 9px;
+    }
+
+    .bubble p:last-child {
+      margin-bottom: 0;
+    }
+
+    .typing {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 8px 0;
+    }
+
+    .composer-wrap {
+      flex-shrink: 0;
+      padding: 15px 20px 20px;
+      background: linear-gradient(transparent, var(--bg) 20%);
+    }
+
+    .composer {
+      max-width: 790px;
+      margin: 0 auto;
+      border: 1px solid #403452;
+      background: var(--panel);
+      border-radius: 17px;
+      padding: 12px;
+      transition: border-color .2s;
+    }
+
+    .composer:focus-within {
+      border-color: var(--purple);
+    }
+
+    #prompt {
+      display: block;
+      width: 100%;
+      resize: none;
+      min-height: 48px;
+      max-height: 160px;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      padding: 8px;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    #prompt::placeholder {
+      color: #807891;
+    }
+
+    .composer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 2px 0;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .send {
+      border: none;
+      background: linear-gradient(135deg, #a77aff, #7952dc);
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      font-size: 18px;
+      transition: .2s;
+    }
+
+    .send:hover {
+      filter: brightness(1.15);
+    }
+
+    .send:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .disclaimer {
+      max-width: 790px;
+      margin: 10px auto 0;
+      text-align: center;
+      color: #79728b;
+      font-size: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .error {
+      color: #ffb0b0;
+    }
+
+    @media (max-width: 650px) {
+      .sidebar {
+        display: none;
+      }
+
+      .topbar {
+        padding: 0 16px;
+        height: 62px;
+      }
+
+      .chat-area {
+        padding: 15px 13px;
+      }
+
+      .welcome {
+        margin-top: 7vh;
+      }
+
+      .suggestions {
+        grid-template-columns: 1fr;
+      }
+
+      .composer-wrap {
+        padding: 10px 12px 13px;
+      }
+
+      .model-tag {
+        font-size: 10px;
+        padding: 7px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">🤖</div>
+        <div>
+          <h2>CodeBuddy</h2>
+          <p>YOUR PERSONAL DSA MENTOR</p>
+        </div>
+      </div>
+
+      <button class="new-chat" id="newChat">＋ &nbsp; New conversation</button>
+
+      <div class="side-label">LEARN & PRACTICE</div>
+      <div class="feature"><span>⌘</span> Data Structures & Algorithms</div>
+      <div class="feature"><span>💻</span> C++ Coding Practice</div>
+      <div class="feature"><span>🧠</span> Interview Preparation</div>
+      <div class="feature"><span>🐞</span> Debug Your Code</div>
+
+      <div class="sidebar-bottom">
+        <div>Built for curious minds.</div>
+        <div>Practice. Understand. Improve.</div>
+        <div class="status">● Ready to help</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h3>DSA Learning Space</h3>
+          <p>Learn concepts, one step at a time</p>
+        </div>
+        <div class="model-tag">✦ AI Powered</div>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="welcome-logo">🤖</div>
+          <h1>Hey, I'm <span>CodeBuddy.</span></h1>
+          <p>
+            Your friendly DSA mentor. Understand the logic,
+            write better code, and prepare for coding interviews.
+          </p>
+
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Explain arrays in C++ with a simple example.">
+              <strong>📚 Learn a concept</strong>
+              <small>Understand arrays, linked lists, trees and more.</small>
+            </button>
+
+            <button class="suggestion" data-prompt="Teach me the Two Sum problem in C++ step by step. Give me a hint first.">
+              <strong>🧩 Solve a problem</strong>
+              <small>Start with hints and build your solution.</small>
+            </button>
+
+            <button class="suggestion" data-prompt="Give me a beginner-friendly C++ coding interview question. Ask one question at a time.">
+              <strong>🎯 Interview practice</strong>
+              <small>Practice coding questions at your own pace.</small>
+            </button>
+
+            <button class="suggestion" data-prompt="Explain time complexity and Big O notation with simple examples.">
+              <strong>⚡ Master complexity</strong>
+              <small>Understand time and space complexity.</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="messages" id="messages"></div>
+      </section>
+
+      <div class="composer-wrap">
+        <form class="composer" id="chatForm">
+          <textarea id="prompt" rows="1"
+            placeholder="Ask CodeBuddy anything about DSA..."
+            aria-label="Your message"></textarea>
+
+          <div class="composer-bottom">
+            <span class="hint">Enter to send · Shift + Enter for a new line</span>
+            <button class="send" id="sendBtn" type="submit" aria-label="Send message">➤</button>
+          </div>
+        </form>
+
+        <div class="disclaimer">
+          AI can make mistakes. Understand the logic before using a solution.
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const promptBox = document.getElementById("prompt");
+    const chatForm = document.getElementById("chatForm");
+    const sendBtn = document.getElementById("sendBtn");
+    const messagesEl = document.getElementById("messages");
+    const welcome = document.getElementById("welcome");
+    const chatArea = document.getElementById("chatArea");
+
+    // This history stays in the browser memory for the current conversation.
+    let history = [];
+    let busy = false;
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, function (char) {
+        const entities = {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        };
+        return entities[char];
+      });
+    }
+
+    // Basic safe formatting for replies, including code blocks.
+    function formatMessage(value) {
+      const blocks = [];
+      const tick = String.fromCharCode(96);
+
+      const fencePattern = new RegExp(
+        tick + "{3}([a-zA-Z0-9_+-]*)\\n?([\\s\\S]*?)" + tick + "{3}",
+        "g"
+      );
+
+      let result = escapeHTML(value).replace(
+        fencePattern,
+        function (match, language, code) {
+          const token = "CODEBLOCKPLACEHOLDER" + blocks.length + "END";
+          blocks.push("<pre><code>" + code.trim() + "</code></pre>");
+          return token;
+        }
+      );
+
+      const inlinePattern = new RegExp(
+        tick + "([^\\n]+?)" + tick,
+        "g"
+      );
+
+      result = result
+        .replace(inlinePattern, "<code>$1</code>")
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\n/g, "<br>");
+
+      blocks.forEach(function (block, index) {
+        result = result.replace(
+          "CODEBLOCKPLACEHOLDER" + index + "END",
+          block
+        );
+      });
+
+      return result;
+    }
+
+    function addMessage(role, text) {
+      const row = document.createElement("div");
+      row.className = "message " + (role === "user" ? "user" : "bot");
+
+      const avatar = document.createElement("div");
+      avatar.className = "avatar";
+      avatar.textContent = role === "user" ? "👤" : "🤖";
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.innerHTML = formatMessage(text);
+
+      row.appendChild(avatar);
+      row.appendChild(bubble);
+      messagesEl.appendChild(row);
+
+      chatArea.scrollTop = chatArea.scrollHeight;
+      return row;
+    }
+
+    function showTyping() {
+      const row = document.createElement("div");
+      row.className = "message";
+      row.id = "typing";
+
+      const avatar = document.createElement("div");
+      avatar.className = "avatar";
+      avatar.textContent = "🤖";
+
+      const text = document.createElement("div");
+      text.className = "typing";
+      text.textContent = "CodeBuddy is thinking...";
+
+      row.appendChild(avatar);
+      row.appendChild(text);
+      messagesEl.appendChild(row);
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    function removeTyping() {
+      const typing = document.getElementById("typing");
+      if (typing) typing.remove();
+    }
+
+    async function sendMessage(text) {
+      text = text.trim();
+
+      if (!text || busy) return;
+
+      welcome.classList.add("hidden");
+      addMessage("user", text);
+
+      // Keep earlier turns so the bot can understand follow-up questions.
+      history.push({ role: "user", content: text });
+
+      promptBox.value = "";
+      promptBox.style.height = "auto";
+      busy = true;
+      sendBtn.disabled = true;
+      showTyping();
+
+      try {
+        // DSA.js must expose this backend endpoint.
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: text,
+            history: history.slice(0, -1)
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || data.reply || "Request failed.");
+        }
+
+        const reply = data.reply || data.text || data.response;
+
+        if (typeof reply !== "string" || !reply.trim()) {
+          throw new Error("Backend response mein reply nahi mila.");
+        }
+
+        history.push({ role: "assistant", content: reply });
+        removeTyping();
+        addMessage("assistant", reply);
+
+      } catch (error) {
+        removeTyping();
+
+        // Remove the failed user turn from history so it can be retried.
+        history.pop();
+
+        addMessage(
+          "assistant",
+          "Sorry bhai, response nahi aa paya.\n\n" +
+          error.message +
+          "\n\nCheck karo ki DSA.js server running hai aur /api/chat endpoint available hai."
+        );
+      } finally {
+        busy = false;
+        sendBtn.disabled = false;
+        promptBox.focus();
+      }
+    }
+
+    chatForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      sendMessage(promptBox.value);
+    });
+
+    promptBox.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        chatForm.requestSubmit();
+      }
+    });
+
+    promptBox.addEventListener("input", function () {
+      promptBox.style.height = "auto";
+      promptBox.style.height = Math.min(promptBox.scrollHeight, 160) + "px";
+    });
+
+    document.querySelectorAll(".suggestion").forEach(function (button) {
+      button.addEventListener("click", function () {
+        sendMessage(button.dataset.prompt);
+      });
+    });
+
+    document.getElementById("newChat").addEventListener("click", function () {
+      history = [];
+      messagesEl.replaceChildren();
+      welcome.classList.remove("hidden");
+      promptBox.value = "";
+      promptBox.focus();
+    });
+  </script>
+</body>
+</html>
